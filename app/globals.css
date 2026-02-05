@@ -1,0 +1,68 @@
+@import "tailwindcss";
+
+:root {
+  --primary: #00f3ff;
+  --secondary: #00ff88;
+  --dark: #0a0a0f;
+  --darker: #050508;
+  --accent: #ff0055;
+}
+
+body {
+  background-color: var(--darker);
+  color: white;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  overflow-x: hidden;
+}
+
+/* Custom glowing effects */
+.glow-primary {
+  text-shadow: 0 0 10px var(--primary), 0 0 20px var(--primary);
+}
+
+.glow-secondary {
+  text-shadow: 0 0 10px var(--secondary), 0 0 20px var(--secondary);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--darker);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--primary);
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--secondary);
+}
+
+/* Matrix-like background animation */
+@keyframes matrixFall {
+  0% {
+    background-position: 0% 0%;
+  }
+  100% {
+    background-position: 0% 100%;
+  }
+}
+
+.matrix-bg {
+  background-image: radial-gradient(
+      circle at 10% 20%,
+      rgba(0, 243, 255, 0.05) 0%,
+      transparent 20%
+    ),
+    radial-gradient(
+      circle at 90% 80%,
+      rgba(0, 255, 136, 0.05) 0%,
+      transparent 20%
+    );
+  background-size: 400% 400%;
+  animation: matrixFall 20s ease infinite;
+}
